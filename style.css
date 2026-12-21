@@ -79,7 +79,6 @@ h1{font:400 min(12.1vw,max(19.5svh,113px))/.9 var(--serif);letter-spacing:-.052e
 .stack:not(.selected) .sheet{
  pointer-events:none;
  transform:translate3d(0,0,0) rotate(0deg) scale(1);
- transition:transform .18s cubic-bezier(.2,.75,.3,1);
  will-change:transform
 }
 .stack:not(.selected) .book:hover{z-index:8}
