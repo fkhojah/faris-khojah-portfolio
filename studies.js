@@ -9,8 +9,8 @@ const studies = [
   type:'Speculative design study by a team of four Urban Technology students',
   role:'I interviewed students outside the class, helped plan prototyping workshops and built a working desk divider. My design proposal used forms found in nature to signal when AI was active. I also co-wrote the research paper.',
   hero:'whiteboard.jpg', alt:'Our team comparing the time horizon and level of AI use for each workspace scenario',
-  headline:'In my senior studio (UT 430), I partnered with Steelcase to explore how AI could change the workplace by 2045 and how the company could prepare its products for that future.',
-  intro:'For my senior studio at the University of Michigan, I partnered with Steelcase to explore how the company could prepare for AI in the workplace. My team imagined a design studio in 2045 where the furniture itself could help people make and share ideas.',
+  headline:'In my senior studio (UT 430), I partnered with Steelcase, a workplace furniture manufacturer, to explore what designers might need from their workspaces as AI becomes part of daily work in 2045.',
+  intro:'Steelcase designs and manufactures furniture for offices, classrooms and healthcare settings. In my senior studio at the University of Michigan, I partnered with Steelcase to explore how the company could prepare for 2045. My team imagined a design studio where AI could help turn a conversation into a prototype. What would the tables, desks and dividers in that room need to do?',
   sources:{label:'View selected slides',pages:[
    ['early-question','Early presentation · Slide 2 · The original workspace hypothesis'],
    ['early-direction','Early presentation · Slide 11 · The shift to speculative design'],
