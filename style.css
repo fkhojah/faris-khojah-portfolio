@@ -74,12 +74,19 @@ h1{font:400 min(12.1vw,max(19.5svh,113px))/.9 var(--serif);letter-spacing:-.052e
 .book:is(:focus-visible,.picked){z-index:9}
 .book:focus-visible .sheet,.book.picked .sheet{transform:perspective(920px) translateX(var(--pull)) rotate(calc(-1 * var(--r))) scale(1.12);box-shadow:0 3px #dfdbd4,3px 12px 15px #0006,6px 35px 45px #000b}
 @media(hover:hover) and (pointer:fine){
-/* The stationary button owns the hit area while its cover lifts. */
-.stack:not(.selected) .sheet{pointer-events:none;will-change:transform}
-.stack:not(.selected) .sheet:before{content:'';position:absolute;inset:0;border-radius:inherit;background:#000;opacity:0;z-index:3;transition:opacity .22s ease}
+/* Keep the lifted rectangle around its resting footprint. Its visible
+   edges stay clickable, and a returning cover cannot steal the pointer. */
+.stack:not(.selected) .sheet{
+ pointer-events:none;
+ transform:translate3d(0,0,0) rotate(0deg) scale(1);
+ transition:transform .18s cubic-bezier(.2,.75,.3,1);
+ will-change:transform
+}
 .stack:not(.selected) .book:hover{z-index:8}
-.stack:not(.selected) .book:hover .sheet{transform:perspective(920px) translate(var(--pull),-4%) rotate(calc(-.82 * var(--r))) scale(1.075)}
-.stack:has(.book:hover):not(.selected) .book:not(:hover) .sheet:before{opacity:.18}
+.stack:not(.selected) .book:hover .sheet{
+ pointer-events:auto;
+ transform:translate3d(calc(var(--pull)*.38),-2%,0) rotate(calc(-.1 * var(--r))) scale(1.105)
+}
 }
 .stack.selected .book:not(.picked){filter:brightness(.53)}
 .book.picked .sheet:after{content:'Open project';position:absolute;bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#10100ff5;color:white;border:1px solid #fff9;padding:.72em 1.35em;border-radius:2px;font:clamp(13px,1.9cqw,18px) Arial}
