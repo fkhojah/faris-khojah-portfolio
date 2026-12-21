@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10100f">
+<title>Faris Khojah — Selected Work</title>
+<meta name="description" content="An archive of studio work, urban research and design by Faris Khojah, University of Michigan.">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="fonts/Bodoni.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Oswald.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+if ((!location.hash || location.hash==='#home') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+ document.body.classList.add('opening');
+ const finishOpening=()=>document.body.classList.remove('opening');
+ document.addEventListener('animationend',e=>{
+  if(e.animationName==='coverArrival' && e.target.classList.contains('lead'))finishOpening();
+ });
+ document.addEventListener('pointerdown',finishOpening,{once:true,passive:true});
+ document.addEventListener('keydown',finishOpening,{once:true});
+ setTimeout(finishOpening,2200);
+}
+</script>
+<a class="skip" href="#steelcase">Skip to work</a>
+<header id="topbar">
+ <a class="brand" href="#home" aria-label="Faris Khojah home">FK</a>
+ <nav aria-label="Main">
+  <button id="menu" aria-expanded="false" aria-controls="contents"><b class="desktopLabel">Projects</b><b class="phoneLabel">Menu</b> <span aria-hidden="true">+</span></button>
+  <a href="#about">About</a><a href="#contact">Contact</a>
+ </nav>
+ <a class="cv" href="Faris-Khojah-CV.pdf" target="_blank" rel="noopener" aria-label="View CV, PDF, opens in a new tab">View CV <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 1.5h8l4 4v13H4z M11.5 2v4H16 M7 10h6M7 13h6"/></svg></a>
+ <div id="contents" hidden><div class="menuProjects"><div class="phoneLabel kicker">Selected work</div><div class="menuList"></div>
+   <div class="menuExtras"><a href="#about">About</a><a href="#contact">Contact</a><a href="Faris-Khojah-Portfolio.pdf" target="_blank" rel="noopener">Portfolio PDF ↗</a></div></div><div class="peek" aria-hidden="true"></div></div>
+ <div class="meter"></div>
+</header>
+<main>
+ <section id="home" aria-label="Portfolio cover">
+  <div class="intro">
+   <h1>Faris <br>Khojah</h1>
+   <div class="bioLine">Urban Technology &amp; Design &amp; Sustainability<br><span>University of Michigan</span></div><p class="position">I want to develop and manage public spaces and entertainment districts in Jeddah.</p>
+   <div class="social"><a href="mailto:fkhojah@umich.edu">fkhojah@umich.edu</a><a class="desktopLabel" href="Faris-Khojah-Portfolio.pdf" download>Portfolio PDF ↓</a><a class="phoneLabel" href="Faris-Khojah-Portfolio.pdf" target="_blank" rel="noopener">Portfolio PDF ↗</a></div>
+  </div>
+  <div class="collection">
+   <div class="stack" role="group" aria-label="Project magazines. On touchscreens, tap to lift and tap again to read.">
+    <button class="book city" data-project="detroit"><span class="sheet"><span class="print"><small>Detroit &nbsp; / &nbsp; Service design</small><b>A New Way<br>for Detroiters</b><img src="images/district.jpg" alt=""><em>Neighborhood City Halls</em></span></span></button>
+    <button class="book town" data-project="footnotes"><span class="sheet"><span class="print"><small>Ann Arbor &nbsp; / &nbsp; Vol. 1 + 2</small><b>FOOTNOTES</b><img src="images/zine-cover.webp" alt=""></span></span></button>
+    <button class="book lamps" data-project="lights"><span class="sheet"><span class="print"><img src="images/corner.webp" alt=""><b>Street Lights</b><small>Ann Arbor &nbsp; / &nbsp; Field study</small></span></span></button>
+    <button class="book fruit" data-project="market"><span class="sheet"><span class="print"><img src="images/tomato.png" alt=""><b>Farmers<br>Market</b><small>Ann Arbor, Michigan</small></span></span></button>
+    <button class="book lead" data-project="steelcase"><span class="sheet"><span class="print"><img src="images/team.jpg" srcset="images/team.jpg 724w, images/full/team.webp 2560w" sizes="(max-width:760px) 37vw, 21vw" alt="" fetchpriority="high"><small>University of Michigan &nbsp; / &nbsp; UT 430</small><b>Steelcase</b><em>AI in the workplace &nbsp; / &nbsp; 2045</em></span></span></button>
+   </div>
+   <div class="index" id="projectIndex" hidden></div>
+  </div>
+  <div class="foot">
+   <a class="scroll" href="#steelcase"><i aria-hidden="true"></i>Scroll to explore</a>
+   <span class="hint" aria-live="polite">Select a cover to lift it</span>
+   <button id="openPicked" hidden></button>
+   <div class="views">
+    <button aria-expanded="false" aria-controls="projectIndex" data-mode="index"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18"/></svg><span>Index</span></button>
+   </div>
+  </div>
+ </section>
+ <div id="projects"></div>
+ <section id="about">
+  <div>
+   <h2>About</h2>
+   <p>I’m Faris Khojah. I study Urban Technology at the University of Michigan, with a minor in Sustainability.</p>
+   <p>What makes a public space successful? How can its design draw on the diversity and creativity of the people who use it while meeting their different needs?</p>
+   <p>At Michigan, I’ve organized events and led graphic design for the Saudi Student Association. In Jeddah, I worked with several departments at Johnson Controls Arabia to build a framework for a product life cycle assessment.</p>
+   <p>My goal is to start a company that develops and manages public spaces and entertainment districts in Jeddah and across Saudi Arabia. I want to have a hand in choosing sites, shaping their design and running them over time.</p>
+   <a class="cv" target="_blank" rel="noopener" href="Faris-Khojah-CV.pdf">View CV</a>
+  </div>
+  <figure><img id="portrait" src="images/model.jpg" srcset="images/model.jpg 724w, images/full/model.webp 2560w" sizes="(max-width:760px) 78vw, 36vw" width="724" height="1086" decoding="async" alt="Faris reviewing a model with a collaborator in the studio" loading="lazy"><figcaption>Steelcase × UT, studio review</figcaption></figure>
+ </section>
+</main>
+<footer id="contact"><h2>Contact</h2><div class="social"><a href="mailto:fkhojah@umich.edu">fkhojah@umich.edu</a></div><a href="#home">Back to top</a></footer>
+<dialog id="reader" aria-labelledby="case-title">
+ <div class="bar">
+  <span class="running"></span>
+  <button id="morePhotos" aria-haspopup="dialog" aria-controls="album">
+   <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>
+   <span>More photos</span>
+  </button>
+  <button id="close" aria-label="Close project">Close <span aria-hidden="true">×</span></button>
+  <div class="meter"></div>
+ </div>
+ <article></article>
+</dialog>
+<dialog id="album" aria-labelledby="albumTitle">
+ <div class="bar"><span class="albumProject"></span><button id="backToStudy">Back to project <span aria-hidden="true">×</span></button></div>
+ <div class="albumBody">
+  <h2 id="albumTitle"></h2>
+  <p class="albumCredit" hidden>Drawings and visual studies by my Neighborhood City Halls teammates.</p>
+  <div class="albumGrid"></div>
+ </div>
+</dialog>
+<dialog id="viewer" aria-label="Image viewer">
+ <div class="tools"><button id="zoom">Zoom in</button><button id="exit">Close image ×</button></div>
+ <div class="canvas" tabindex="0" aria-label="Image area"><img alt=""></div>
+ <div class="viewFooter">
+  <p aria-live="polite"></p>
+  <div class="paging" hidden>
+   <button id="previousPhoto" aria-label="Previous photo">Previous</button>
+   <span id="photoPosition"></span>
+   <button id="nextPhoto" aria-label="Next photo">Next</button>
+  </div>
+ </div>
+</dialog>
+<script src="models.js"></script><script src="studies.js"></script><script src="portfolio.js"></script>
+</body></html>
