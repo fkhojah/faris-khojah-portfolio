@@ -67,13 +67,6 @@ function lift(target){
 lift(null);
 for(const book of books){
  book.onclick=e=>e.detail===0||e.pointerType==='mouse'||(fine.matches&&!e.pointerType)||book===picked?openCase(book.dataset.project,book):lift(book);
- book.onpointermove=e=>{
-  if(reduced.matches||picked||!fine.matches)return;
-  const r=book.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width),y=clamp((e.clientY-r.top)/r.height);
-  book.style.setProperty('--tilt-x',(0.5-y)*10+'deg');
-  book.style.setProperty('--tilt-y',(x-0.5)*11+'deg');
-  book.style.setProperty('--glow',15+x*60+'%')
- };
  book.onpointerenter=()=>{if(!picked&&fine.matches)hint.textContent=byId(book.dataset.project).title};
  book.onpointerleave=()=>{if(!picked)hint.textContent=coverHint()}
 }

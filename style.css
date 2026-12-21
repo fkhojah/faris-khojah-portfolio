@@ -51,11 +51,11 @@ h1{font:400 min(12.1vw,max(19.5svh,113px))/.9 var(--serif);letter-spacing:-.052e
 .index{position:absolute;inset:7% 0 7% auto;display:flex;flex-direction:column;justify-content:center;width:92%;animation:show .4s var(--ease)}
 .index button{font-size:3.85cqw;justify-content:flex-start;gap:2.3cqw;padding:1.75cqw 0}
 .index button:last-child{border-bottom:none}.index img{width:8.5cqw;height:10.4cqw;object-fit:cover;transition:transform .35s var(--ease)}.index button:hover img{transform:rotate(-7deg) scale(1.1)}.index small{margin-left:auto}
-.book{position:absolute;width:32%;aspect-ratio:.73;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r));text-align:left;outline:none;transition:filter .38s,opacity .35s;--tilt-x:0deg;--tilt-y:0deg;--glow:25%}
-.sheet{position:absolute;inset:0;display:block;transform:perspective(920px);transition:transform .52s var(--ease),box-shadow .52s var(--ease);box-shadow:1px 2px #847c70,1px 3px #c9c2b5,0 4px #625c56,0 6px 6px #0006,8px 12px 20px #0009,17px 28px 36px #0005;border-radius:1.4% .45% .7% 1%}
+.book{position:absolute;width:32%;aspect-ratio:.73;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r));text-align:left;outline:none;transition:opacity .35s}
+.sheet{position:absolute;inset:0;display:block;transform:perspective(920px);transition:transform .32s cubic-bezier(.2,.74,.24,1);box-shadow:1px 2px #847c70,1px 3px #c9c2b5,0 4px #625c56,0 6px 6px #0006,8px 12px 20px #0009,17px 28px 36px #0005;border-radius:1.4% .45% .7% 1%}
 .print{position:absolute;inset:0;display:block;overflow:hidden;background:#f6f4ed;color:#1c1c19;border-radius:inherit}
 .print:after,.print:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:2}
-.print:after{background:linear-gradient(90deg,#08080873,transparent 1.25%,#fff5 2.1%,#0001 3.15%,#0002 3.45%,#fff1 3.65%,transparent 5.5%,#fff0 96%,#0001),linear-gradient(116deg,transparent 5%,#fff2 var(--glow),transparent 65%);box-shadow:inset 0 0 2px #fff8,inset -2px -2px 3px #0001}
+.print:after{background:linear-gradient(90deg,#08080873,transparent 1.25%,#fff5 2.1%,#0001 3.15%,#0002 3.45%,#fff1 3.65%,transparent 5.5%,#fff0 96%,#0001),linear-gradient(116deg,transparent 5%,#fff2 35%,transparent 65%);box-shadow:inset 0 0 2px #fff8,inset -2px -2px 3px #0001}
 .print:before{background:var(--weave);mix-blend-mode:soft-light;opacity:.17}
 .book:focus-visible .sheet{outline:2px solid #fff;outline-offset:7px}
 .book b,.book small,.book em{position:absolute;z-index:1;left:7%;line-height:1;font-weight:400}
@@ -74,9 +74,12 @@ h1{font:400 min(12.1vw,max(19.5svh,113px))/.9 var(--serif);letter-spacing:-.052e
 .book:is(:focus-visible,.picked){z-index:9}
 .book:focus-visible .sheet,.book.picked .sheet{transform:perspective(920px) translateX(var(--pull)) rotate(calc(-1 * var(--r))) scale(1.12);box-shadow:0 3px #dfdbd4,3px 12px 15px #0006,6px 35px 45px #000b}
 @media(hover:hover) and (pointer:fine){
+/* The stationary button owns the hit area while its cover lifts. */
+.stack:not(.selected) .sheet{pointer-events:none;will-change:transform}
+.stack:not(.selected) .sheet:before{content:'';position:absolute;inset:0;border-radius:inherit;background:#000;opacity:0;z-index:3;transition:opacity .22s ease}
 .stack:not(.selected) .book:hover{z-index:8}
-.stack:not(.selected) .book:hover .sheet{transform:perspective(920px) translate(var(--pull),-4%) rotate(calc(-.82 * var(--r))) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(1.075);box-shadow:0 3px #dfdbd4,3px 12px 15px #0006,6px 25px 36px #000b}
-.stack:has(.book:hover):not(.selected) .book:not(:hover){filter:brightness(.8)}
+.stack:not(.selected) .book:hover .sheet{transform:perspective(920px) translate(var(--pull),-4%) rotate(calc(-.82 * var(--r))) scale(1.075)}
+.stack:has(.book:hover):not(.selected) .book:not(:hover) .sheet:before{opacity:.18}
 }
 .stack.selected .book:not(.picked){filter:brightness(.53)}
 .book.picked .sheet:after{content:'Open project';position:absolute;bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#10100ff5;color:white;border:1px solid #fff9;padding:.72em 1.35em;border-radius:2px;font:clamp(13px,1.9cqw,18px) Arial}
