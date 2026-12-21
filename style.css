@@ -721,3 +721,21 @@ article .hero img{min-height:32svh}.passage{display:block;margin-top:2rem;paddin
  #lights .scene p{font-size:16px}
  #lights .row{gap:14px}
 }
+
+/* Match mobileStories in portfolio.js. No sticky pauses on small touch screens. */
+@media(max-width:760px),(max-aspect-ratio:4/5),(pointer:coarse) and (max-height:500px){
+ #steelcase{height:auto;min-height:0}
+ #steelcase .scene{position:relative;height:auto;min-height:max(100svh,395px);padding-top:calc(var(--bar) + 68px)}
+ .story{--p:1}
+ #portrait,#detroit .poster img:first-child,#market .marketPhoto img:last-child,
+ #reader :is(.chartRow,.countPlot>div:not(.legend)) i{animation:none}
+ @media(prefers-reduced-motion:no-preference){
+  #steelcase:not(.arrived),#footnotes:not(.arrived){--p:0}
+  #footnotes.arrived{--fan:1}
+  #steelcase h2,#footnotes h2,#footnotes .kicker,#footnotes .row p,
+  #footnotes .zineStack img{transition:transform .55s var(--ease),opacity .4s ease}
+  #lights:not(.arrived){--near:0;--far:0}
+  #lights .fixture:before,#lights .fixture i,#lights h2 span{transition:opacity .6s ease,transform .45s var(--ease)}
+  #lights .fixture i:last-child,#lights h2 span:last-child{transition-delay:.15s}
+ }
+}

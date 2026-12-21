@@ -295,21 +295,49 @@ new IntersectionObserver(([e])=>{
 },{threshold:[0,.11]}).observe(film);
 document.addEventListener('visibilitychange',updateVideo);
 reduced.onchange=()=>{requestedPlay=!reduced.matches;updateVideo()};
+// Phone browsers resize their visible viewport during a swipe. Keep the
+// stories in normal flow and trigger each entrance once, outside the scroll loop.
+const mobileStories=matchMedia('(max-width:760px), (max-aspect-ratio:4/5), (pointer:coarse) and (max-height:500px)');
+const arrivals=new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  if(!entry.isIntersecting||!mobileStories.matches)continue;
+  entry.target.classList.add('arrived');
+  arrivals.unobserve(entry.target)
+ }
+},{rootMargin:'0px 0px -12% 0px'});
+function setStoryMode(){
+ arrivals.disconnect();
+ for(const section of stories){
+  if(mobileStories.matches){
+   for(const key of ['--p','--enter','--near','--far','--fan'])section.style.removeProperty(key);
+   if(!section.classList.contains('arrived'))arrivals.observe(section)
+  }
+ }
+ if(mobileStories.matches){
+  $('#steelcase').dataset.chapter='0';
+  showingFilm=true;
+  filmSwitch.hidden=film.hidden;
+  updateVideo()
+ }
+ fitFootnotes()
+}
 const footnotes=$('#footnotes');
 const footScene=footnotes.querySelector('.scene');
 const footTitle=footScene.querySelector('h2');
 // Keep the entire project accessible on short screens.
 function fitFootnotes(){
- footnotes.classList.toggle('pinned',footScene.offsetHeight<=innerHeight+1);
+ footnotes.classList.toggle('pinned',!mobileStories.matches&&footScene.offsetHeight<=innerHeight+1);
  schedule();
 }
 new ResizeObserver(fitFootnotes).observe(footScene);
 addEventListener('resize',fitFootnotes);
-fitFootnotes();
+mobileStories.addEventListener('change',setStoryMode);
+setStoryMode();
 function sync(){
  scheduled=false;
  header.classList.toggle('solid',scrollY>40);
  header.querySelector('.meter').style.setProperty('--progress',clamp(scrollY/(document.documentElement.scrollHeight-innerHeight)));
+ if(mobileStories.matches)return;
  for(const section of stories){
   const rect=section.getBoundingClientRect(),h=innerHeight;
   if(rect.top>h+50||rect.bottom<0)continue;
