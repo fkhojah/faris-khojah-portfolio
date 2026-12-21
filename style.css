@@ -78,13 +78,13 @@ h1{font:400 min(12.1vw,max(19.5svh,113px))/.9 var(--serif);letter-spacing:-.052e
    edges stay clickable, and a returning cover cannot steal the pointer. */
 .stack:not(.selected) .sheet{
  pointer-events:none;
- transform:translate3d(0,0,0) rotate(0deg) scale(1);
+ transform:perspective(920px);transition:transform .52s var(--ease);
  will-change:transform
 }
 .stack:not(.selected) .book:hover{z-index:8}
 .stack:not(.selected) .book:hover .sheet{
  pointer-events:auto;
- transform:translate3d(calc(var(--pull)*.38),-2%,0) rotate(calc(-.1 * var(--r))) scale(1.105)
+ transform:perspective(920px) translate(var(--pull),-4%) rotate(calc(-.82 * var(--r))) scale(1.075)
 }
 }
 .stack.selected .book:not(.picked){filter:brightness(.53)}
